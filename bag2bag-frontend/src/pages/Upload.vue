@@ -136,22 +136,10 @@
             <div class="checkbox-group">
               <label class="checkbox-item">
                 <input type="checkbox" v-model="form.paymentMethods" value="cash">
-                <span class="checkmark"></span>
                 Cash
               </label>
               <label class="checkbox-item">
-                <input type="checkbox" v-model="form.paymentMethods" value="venmo">
-                <span class="checkmark"></span>
-                Venmo
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" v-model="form.paymentMethods" value="paypal">
-                <span class="checkmark"></span>
-                PayPal
-              </label>
-              <label class="checkbox-item">
                 <input type="checkbox" v-model="form.paymentMethods" value="bank-transfer">
-                <span class="checkmark"></span>
                 Bank Transfer
               </label>
             </div>
@@ -196,17 +184,14 @@
             <div class="radio-group">
               <label class="radio-item">
                 <input type="radio" v-model="form.exchangeType" value="direct">
-                <span class="radiomark"></span>
                 Direct Exchange (1:1 trade)
               </label>
               <label class="radio-item">
                 <input type="radio" v-model="form.exchangeType" value="multiple">
-                <span class="radiomark"></span>
                 Multiple Items Exchange
               </label>
               <label class="radio-item">
                 <input type="radio" v-model="form.exchangeType" value="partial-cash">
-                <span class="radiomark"></span>
                 Partial Cash + Item
               </label>
             </div>
@@ -755,4 +740,5 @@ const submitForm = () => {
     width: 100%;
     justify-content: center;
   }
-}</style>
+}
+</style>
