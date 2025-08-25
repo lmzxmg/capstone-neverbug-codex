@@ -4,7 +4,7 @@
     <!-- 顶部导航区域 -->
     <div class="top-nav">
       <!-- 返回按钮 - 和搜索框对齐 -->
-      <button class="back-btn" @click="$router.push('/home')">← Back to Home Page</button>
+      <button class="back-btn" @click="$router.push('/')">← Back to Home Page</button>
       <!-- 搜索框占位 - 保持布局对齐 -->
       <div class="search-placeholder"></div>
     </div>
@@ -19,34 +19,13 @@
         <button class="edit-btn">Edit Your Profile</button>
         <!-- 用户信息列表 - 左右对齐布局 -->
         <ul class="info-list">
-          <li>
-            <span class="label">Name</span>
-            <span class="value">Jacky</span>
-          </li>
-          <li>
-            <span class="label">Rating</span>
-            <span class="value rating">⭐⭐⭐⭐⭐</span>
-          </li>
-          <li>
-            <span class="label">Nation</span>
-            <span class="value">Taiwan</span>
-          </li>
-          <li>
-            <span class="label">Contact</span>
-            <span class="value">027********</span>
-          </li>
-          <li>
-            <span class="label">Address</span>
-            <span class="value pending">Wait To Upload</span>
-          </li>
-          <li>
-            <span class="label">Year</span>
-            <span class="value pending">Wait To Upload</span>
-          </li>
-          <li>
-            <span class="label">Major</span>
-            <span class="value pending">Wait To Upload</span>
-          </li>
+          <li><span class="label">Name</span><span class="value">Jacky</span></li>
+          <li><span class="label">Rating</span><span class="value rating">⭐⭐⭐⭐⭐</span></li>
+          <li><span class="label">Nation</span><span class="value">Taiwan</span></li>
+          <li><span class="label">Contact</span><span class="value">027********</span></li>
+          <li><span class="label">Address</span><span class="value pending">Wait To Upload</span></li>
+          <li><span class="label">Year</span><span class="value pending">Wait To Upload</span></li>
+          <li><span class="label">Major</span><span class="value pending">Wait To Upload</span></li>
         </ul>
       </section>
 
@@ -55,15 +34,14 @@
         <!-- 出售商品区域 -->
         <div class="header">
           <h2 class="section-title">Sell</h2>
-          <!-- 新上传按钮 - 带悬浮特效 -->
-          <button class="upload-btn">New Upload</button>
+          <!-- 新上传按钮 - 跳转到上传表单 -->
+          <button class="upload-btn" @click="$router.push('/upload')">New Upload</button>
         </div>
         <!-- 出售商品卡片列表 -->
         <div class="card-list">
           <div class="item-card">
             <div class="edit-icon">✏️</div>
             <div class="price">NZ$ 00.00</div>
-            <!-- 商品名称 - 黑白模式下保持黑色 -->
             <div class="name">Item name</div>
           </div>
         </div>
@@ -75,7 +53,6 @@
           <div class="item-card">
             <div class="edit-icon">✏️</div>
             <div class="price">Exchange</div>
-            <!-- 商品名称 - 黑白模式下保持黑色 -->
             <div class="name">Item name</div>
           </div>
         </div>
@@ -85,10 +62,8 @@
 </template>
 
 <script setup>
-// 组件逻辑
-// TODO: 以后可以从 Vuex/Pinia 或 API 拉取用户数据
-// TODO: 可以添加编辑资料功能
-// TODO: 可以添加商品管理功能
+// 暂时不需要数据库逻辑
+// 以后可以在这里拉取用户和商品数据
 </script>
 
 <style scoped>
@@ -170,7 +145,7 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
-/* 编辑资料按钮 - 白底蓝字带悬浮效果 */
+/* 编辑资料按钮 */
 .edit-btn {
   background: rgba(255, 255, 255, 0.95);
   color: #007b9d;
@@ -189,7 +164,7 @@
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
 
-/* 用户信息列表 - 左右对齐布局 */
+/* 用户信息列表 */
 .info-list {
   list-style: none;
   padding: 0;
@@ -215,14 +190,11 @@
   border-bottom: none;
 }
 
-/* 信息标签 - 左对齐加粗 */
 .label {
   font-weight: 500;
   text-align: left;
   flex-shrink: 0;
 }
-
-/* 信息值 - 右对齐 */
 .value {
   text-align: right;
   flex-grow: 1;
@@ -241,23 +213,21 @@
 /* 右侧商品展示区域 */
 .profile-items {
   flex: 1;
-  min-width: 260px; /* 响应式限制最小宽度 */
+  min-width: 260px;
 }
 
-/* 区域标题和按钮的布局 */
+/* 标题和按钮 */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
-/* 区域标题加粗样式 */
 .section-title {
   font-weight: bold;
   margin: 0;
 }
 
-/* 新上传按钮 - 带悬浮特效 */
+/* 上传按钮 */
 .upload-btn {
   background: #007b9d;
   color: #fff;
@@ -275,15 +245,13 @@
   box-shadow: 0 4px 12px rgba(0, 123, 157, 0.3);
 }
 
-/* 商品卡片网格布局 */
+/* 商品卡片 */
 .card-list {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 12px;
 }
-
-/* 单个商品卡片样式 */
 .item-card {
   position: relative;
   width: 160px;
@@ -294,39 +262,34 @@
   text-align: center;
   background: #f9f9f9;
 }
-
-/* 编辑图标 - 右上角定位 */
 .edit-icon {
   position: absolute;
   top: 6px;
   right: 8px;
   cursor: pointer;
 }
-
-/* 商品价格 - 加粗显示，黑白模式下强制黑色 */
 .price {
   font-weight: bold;
   margin-top: 24px;
   color: #000 !important;
 }
-
-/* 商品名称 - 黑白模式下强制黑色 */
 .name {
   font-size: 14px;
   margin-top: 4px;
   color: #000 !important;
 }
 
-/* ===== 响应式布局 ===== */
+/* 响应式布局 */
 @media (max-width: 900px) {
   .main-content {
-    flex-direction: column; /* 左右改上下 */
+    flex-direction: column;
   }
   .profile-info, .profile-items {
-    width: 100%; /* 占满宽度 */
+    width: 100%;
   }
   .card-list {
-    justify-content: flex-start; /* 卡片左对齐 */
+    justify-content: flex-start;
   }
 }
 </style>
+
